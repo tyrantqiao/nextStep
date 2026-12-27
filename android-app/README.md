@@ -1,4 +1,20 @@
-# NextStep 安卓本地体验版 0.8.7
+# NextStep 安卓版 0.9.0
+
+## 0.9.0 六地冒险与专属装备
+
+Android 8.0 及以上，versionCode 39。安装包为 dist/NextStep-0.9.0.apk，沿用原签名。见[发布说明](../docs/releases/0.9.0.md)和[GitHub Release](https://github.com/tyrantqiao/nextStep/releases/tag/v0.9.0)。
+
+## 地点对战与占领体验版
+
+本地测试包为 dist/NextStep-0.8.7-territory-test.apk，沿用原签名，未发布。未进行安卓真机测试。见[玩法与验证](../docs/territory-2026-12-27/README.md)。
+
+## 冒险玩法本地体验版
+
+独立测试包为 dist/NextStep-0.8.7-adventure-test.apk，沿用 0.8.7 版本和原签名。新增营地行走、回合挑战与路线解锁，未发布。未安卓真机测试，见[玩法与验证](../docs/adventure-gameplay-2026-12-27/README.md)。
+
+## 森语营地本地体验版
+
+安装包为 dist/NextStep-0.8.7-camp-test.apk，沿用 0.8.7 版本及原签名，仅供本地体验，未发布。构建与签名验证通过，未真机测试。见[设计与验证](../docs/camp-theme-2026-12-27/README.md)。
 
 ## 0.8.7 支撑动作、逐组记录与按钮布局修复
 

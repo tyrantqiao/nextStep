@@ -410,3 +410,388 @@ button.history-row{display:grid;grid-template-columns:38px minmax(0,1fr) 16px;al
 .home-launch-choices{grid-auto-rows:1fr}
 .home-launch-choices .mode-quick-choice{height:100%}
 @media(max-width:430px){.training-shop-footer:has(>button:nth-of-type(3)){grid-template-columns:1fr}.home-training-alternatives{grid-auto-rows:1fr}.home-training-alternatives>button{height:100%}}
+
+/* 今日与打卡 */
+.pulse-top,.pulse,.pulse-tools,.quick-projects,.pulse-week{min-width:0}
+.pulse-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 auto 18px;max-width:1000px}
+.pulse-top h1{font:bold 26px/1.15 Arial,sans-serif;letter-spacing:-1.4px;margin:0}
+.pulse-top h1 span{color:#435dff}
+.pulse-top h1 small{display:block;font:500 12px/1.5 sans-serif;letter-spacing:.3px;color:#62728c;margin-top:5px}
+.pulse-top .home-view-tabs{width:45%;max-width:215px;margin:0;gap:0;padding:4px;border-radius:16px}
+.pulse-top .home-view-tabs button[aria-pressed=true]{background:#19243e;color:white;border-radius:12px}
+.home-today-content.pulse{display:grid;gap:16px;margin:auto;max-width:1000px;align-items:start}
+.home-today-content.pulse>.home-training-card{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 88% 13%,#34488b,transparent 56%),linear-gradient(135deg,#101b39,#162546);border:0;color:white;margin:0;padding:22px;border-radius:25px;box-shadow:0 12px 25px #1420441a}
+.ridge{position:absolute;top:0;right:-4%;width:86%;height:auto;z-index:-1;pointer-events:none}
+.pulse .home-training-main{gap:18px}
+.pulse .home-training-eyebrow{display:flex;align-items:center;gap:7px;color:#baff82;margin-bottom:8px;letter-spacing:1px}
+.pulse .home-training-eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.pulse .home-training-copy h2{font-size:clamp(23px,5vw,32px);color:white;text-shadow:0 2px 8px #101b39}
+.pulse .home-training-description{margin-top:5px;color:#d3def6;text-shadow:0 1px 4px #101b39}
+.pulse .home-training-start{border:0;border-radius:15px;background:#c1fe77;color:#102335;min-height:54px;box-shadow:none}
+.pulse .home-training-start:hover{background:#aaf559}
+.pulse .home-training-start strong{font-weight:750;font-size:16px}
+.pulse-week{color:#bccbe9;font-size:12px;margin-top:19px;font-variant-numeric:tabular-nums}
+.pulse-week>div{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center}
+.pulse-week b{font-size:14px;color:white}
+.pulse-week ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(7,1fr);margin:12px -5px 0}
+.pulse-week li,.pulse-week i{display:grid;place-items:center;gap:6px}
+.pulse-week i{width:30px;height:30px;font:600 13px Arial;border-radius:50%;background:#ffffff0d}
+.pulse-week .current i{outline:1px solid #bbfc85;color:#bcff87}
+.pulse-week .logged i,.checkin-win svg{background:#bcff87;color:#14223e}
+.pulse-tools,.quick-projects{display:grid;gap:14px}
+.pulse-actions,.quick-projects>div,.pulse-links{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pulse-tools :is(.pulse-actions,.quick-projects,.pulse-links) button{display:flex;align-items:center;gap:9px;border-radius:16px;background:white;padding:14px 12px;text-align:left;min-height:48px;color:#182641;font-size:14px;font-weight:650;border:1px solid #e6ebf5;overflow-wrap:anywhere}
+.pulse-tools button svg{flex-shrink:0;color:#405af2}
+.pulse-tools .pulse-actions button svg{box-sizing:content-box;padding:9px;background:#e9edff;border-radius:13px}
+.pulse-tools .pulse-actions button+button svg{color:#007d6e;background:#d8fbf1}
+.pulse-tools button small{display:block;font-size:11px;font-weight:400;color:#62718a;margin-top:3px}
+.quick-projects h2{font-size:16px;margin:4px 0 0}
+.quick-projects span{flex:1}
+.pulse-tools .pulse-links button{font-size:13px;justify-content:center;background:transparent;padding:8px 2px;border:none;color:#435474}
+.pulse-tools :is(.pulse-actions,.quick-projects,.pulse-links) button:hover{background:#ecf1ff}
+.saved-record .pulse-week{background:#132443;border-radius:18px;padding:16px;margin:0 0 18px}
+.checkin-win{display:flex;align-items:center;gap:12px;font-size:22px;margin-bottom:16px}
+.checkin-win svg{padding:8px;box-sizing:content-box;border-radius:50%}
+.minute-options{display:flex;gap:5px}
+.minute-options button{flex:1;background:#edf1ff;color:#2542c8;border-radius:11px;font-size:13px;padding:0;min-height:44px}
+.minute-options button:focus{background:#233eb9;color:white}
+@media(min-width:950px){.home-today-content.pulse{grid-template-columns:1.05fr 1fr;gap:24px}.pulse .home-training-main{gap:32px}.pulse .home-training-copy{padding:18px 0}.pulse .pulse-week{margin-top:28px}}
+@media(max-width:380px){.home-today-content.pulse>.home-training-card{padding:17px 14px}.pulse-tools :is(.pulse-actions,.quick-projects,.pulse-links) button{gap:6px;padding:10px 6px;font-size:12px}.pulse-tools .pulse-actions button svg{padding:5px}.pulse-week i{width:26px;height:26px}.pulse-top h1{font-size:23px}}
+@media(prefers-reduced-motion:no-preference){.checkin-win svg,.pulse-week .logged.current i{animation:stamp .45s ease-out}@keyframes stamp{0%{transform:scale(.6)}65%{transform:scale(1.15)}100%{transform:scale(1)}}}
+.pulse-top{width:100%;margin-bottom:0}
+.pulse-top h1{white-space:nowrap}
+.home-today-content.pulse>.home-training-card{grid-column:auto;grid-row:auto}
+.pulse .ridge{max-width:460px}
+@media(max-width:700px){
+ .workspace:has(.pulse-top) .topbar{display:none}
+ .pulse-top .home-view-tabs{margin-left:auto;max-width:155px}
+ .pulse-top .top-settings{display:grid;place-items:center;width:40px;height:44px;background:transparent;color:#344365}
+}
+@media(min-width:701px){.pulse-top .top-settings{display:none}}
+@media(max-width:350px){.pulse-top .home-view-tabs{width:40%}.pulse-top .home-view-tabs button{font-size:13px;padding:0}}
+
+/* 训练伙伴 */
+.buddy-stage{display:grid;grid-template-columns:minmax(0,1fr) 104px;align-items:center;gap:6px}
+.buddy-stage .home-training-copy{grid-area:1/1}
+.buddy-stage .buddy-badge{grid-area:1/2;background:none;color:#fff;padding:0;display:grid;justify-items:center;gap:3px;border-radius:16px}
+.buddy-art{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
+.buddy-badge .buddy-art{width:96px;filter:drop-shadow(0 4px 9px #040b373d)}
+.buddy-badge b{font-size:12px;line-height:18px}
+.buddy-meter{display:block;height:5px;width:76%;background:#ffffff30;overflow:hidden;border-radius:10px}
+.buddy-meter i{display:block;height:100%;background:#c1fe77;border-radius:inherit}
+.home-today-content.pulse .ridge{opacity:.48}
+.buddy-reward{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:12px;padding:14px;color:white;background:radial-gradient(circle at 10% 30%,#534ca3,#182849 60%);border-radius:18px;margin:0 0 14px;overflow-wrap:anywhere}
+.buddy-reward small{display:block;color:#d5e5ff;font-size:12px;margin-top:4px}
+.buddy-reward strong{color:#caff85;font-size:16px}
+.buddy-reward .buddy-meter{width:100%;margin:9px 0}
+.saved-record .buddy-reward{margin-bottom:0;border-radius:18px 18px 0 0}
+.saved-record .buddy-reward:has(+.pulse-week){background:#132443}
+.saved-record .buddy-reward:not(:has(+.pulse-week)){border-radius:18px;margin-bottom:16px}
+.saved-record .buddy-reward+.pulse-week{border-radius:0 0 18px 18px;padding-top:0}
+.buddy-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.buddy-heading h3{margin:0;font-size:16px}
+.buddy-heading button{min-height:44px;font-size:13px}
+.buddy-closet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.buddy-closet button{display:grid;justify-items:center;align-content:start;gap:3px;border:1px solid #dde4f3;background:#f5f7fd;color:#1d2949;padding:8px 2px;border-radius:16px;font-size:13px}
+.buddy-closet button[aria-pressed=true]{border-color:#425bff;background:#ebefff;color:#3044bf}
+.buddy-closet button:disabled{opacity:1;color:#636c82}
+.buddy-closet button:disabled svg{filter:grayscale(.8);opacity:.58}
+.buddy-closet svg{width:min(100%,75px)}
+.buddy-closet small{font-size:11px}
+.player-meta .buddy-player{display:flex;align-items:center;gap:6px}
+.player-meta .buddy-player .buddy-art{width:32px;height:32px;flex:none}
+@media(max-width:360px){.buddy-stage{grid-template-columns:minmax(0,1fr) 80px}.buddy-badge .buddy-art{width:78px}.buddy-reward{grid-template-columns:60px minmax(0,1fr);gap:6px;padding:12px 9px}.buddy-reward strong{font-size:14px}.buddy-closet{gap:5px}.buddy-closet button{font-size:12px}.pulse .buddy-stage .home-training-copy h2{font-size:20px}}
+@media(prefers-reduced-motion:no-preference){
+ .buddy-badge .buddy-head{animation:buddy-nod 4s ease-in-out infinite;transform-origin:60px 88px}
+ .saved-record .buddy-art{animation:buddy-hop .65s ease-out}
+ @keyframes buddy-nod{0%,60%,100%{transform:rotate(0)}75%{transform:rotate(6deg)}85%{transform:rotate(-3deg)}}
+ @keyframes buddy-hop{0%,60%,100%{transform:translateY(0)}35%{transform:translateY(-10px) rotate(-9deg)}80%{transform:translateY(-4px) rotate(5deg)}}
+}
+
+/* Terminal game theme. Shared palette for every page and dialog. */
+:root{color-scheme:dark;--bg:#0b1114;--paper:#111c20;--ink:#e1eee8;--muted:#91aaa2;--line:#2a403c;--blue:#91f4bf;--blue-light:#1a352c;--green:#91f4bf;--orange:#e9c979;--radius:8px}
+body{background:#0b1114;background-image:linear-gradient(#83f9b504 1px,transparent 1px),linear-gradient(90deg,#83f9b504 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:"Cascadia Code",Consolas,"Microsoft YaHei",monospace}
+body :is(.sidebar,.topbar,.mobile-nav,dialog,.card,.profile-reminder,.settings-section,.profile-button){background:#111c20;color:var(--ink);border-color:var(--line);box-shadow:none}
+body :is(h1,h2,h3,h4,strong,label){color:inherit}
+body :is(.subtitle,.small-label,.breadcrumb,.eyebrow,.nav-label,footer,small){color:var(--muted)}
+body :is(.primary-button,.home-training-start){background:var(--blue);color:#0c2016;box-shadow:none;border-radius:4px}
+body :is(.secondary-button,.text-button,.nav-item,.date-chip,.demo-tag,.close-button,.profile-button,.minute-options button){background:#182923;color:#c1decf;border-color:#365347;border-radius:4px}
+body :is(.nav-item.active,.nav-item[aria-current=page]){background:#1b352b;color:var(--blue);box-shadow:inset 3px 0 var(--blue)}
+body :is(input,select,textarea){background:#0b1515;color:#e4f3ea;border-color:#456054;border-radius:4px}
+body :is(button,a,input,select,textarea):focus-visible{outline:2px solid #c2ffdc;outline-offset:4px}
+body :is(button):disabled{color:#89a49a}
+body dialog{border:1px solid #4d7765;border-radius:8px}
+body dialog::backdrop{background:#020a0de0;backdrop-filter:blur(5px)}
+body .dialog-header{border-bottom:1px solid var(--line);padding-bottom:14px}
+body :is(.progress,.player-track,.buddy-meter){background:#2b4038}
+body :is(.progress,.player-track,.buddy-meter)>i{background:var(--blue)}
+body .mobile-nav{border-top:1px solid #416052}
+body .brand-mark,body .avatar{background:#203f30;color:#91f4bf;border-radius:4px}
+body .brand-dot,body .text-button,body .chevron{color:var(--blue)}
+body .toast{background:#20382c;color:#d6ffe5;border:1px solid #85dcae}
+body :is(.home-plan-card,.home-plan-day,.home-plan-date,.home-plan-week,.home-view-tabs,.journal-views,.journal-view,.journal-panel,.history-row,.record-exercise,.project-entry,.project-frequent,.project-search-fields,.workout-player,.player-art,.calorie-preview,.training-cart-item,.training-product,.mode-quick-choice,.project-choice,.settings-actions,.n-training-advice,.n-meal-card,.n-food-card,.n-day-summary){background-color:var(--paper);color:var(--ink);border-color:var(--line)}
+body :is(.home-view-tabs,.journal-views) button{color:var(--muted);background:transparent}
+body :is(.home-view-tabs,.journal-views) button[aria-pressed=true]{color:var(--blue);background:#21392e;box-shadow:inset 0 -2px var(--blue)}
+body :is(.history-icon,.mode-quick-icon,.project-icon,.record-type){background:#20372e;color:var(--blue)}
+body :is(.home-plan-date,.minute-options button)[aria-pressed=true]{background:#274c37;color:#b7ffd6}
+.pulse-top{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.pulse-top h1{font:700 25px/1.15 Consolas,monospace;letter-spacing:-1px;color:#dffff0}
+.pulse-top h1 span{color:#91f4bf}
+.pulse-top h1 small{font-family:inherit;color:#8dab9d}
+.pulse-top .home-view-tabs{border:1px solid #2d4639;border-radius:3px;background:transparent;padding:2px}
+.pulse-top .home-view-tabs button[aria-pressed=true]{background:#213b2b;color:#a0ffd0;border-radius:2px;box-shadow:none}
+body .pulse-top .top-settings{color:#a2cdb7}
+.home-today-content.pulse{gap:20px}
+.home-today-content.pulse>.home-training-card{background:#0e1a18;border:1px solid #426851;border-radius:3px;box-shadow:none;padding:0}
+.terminal-bar{display:flex;justify-content:space-between;gap:8px;padding:10px 13px;background:#1b2e24;color:#b1d9c2;font:10px/1.5 Consolas,monospace;border-bottom:1px solid #426851}
+.pulse .home-training-main{gap:0;display:flex}
+.pulse .buddy-stage{display:flex;flex-direction:column;gap:0}
+.companion-field{width:100%;min-height:205px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:15px;position:relative;background:radial-gradient(ellipse at center,#254a373b,transparent 65%),repeating-linear-gradient(0deg,transparent 0 3px,#95ffc503 3px 4px)}
+.companion-field:before,.companion-field:after{content:"+";position:absolute;color:#70bb91;font:22px monospace;top:16px;left:16px}
+.companion-field:after{left:auto;right:16px;top:auto;bottom:14px}
+.coordinate{font:10px/1.6 Consolas,monospace;letter-spacing:1px;color:#80a890}
+.buddy-stage .buddy-badge{display:grid;gap:4px;padding:8px 18px;border-radius:0;background:transparent;color:#baffd7}
+.buddy-badge .buddy-art{width:112px;filter:drop-shadow(0 0 16px #91f4bf20)}
+.pulse .home-training-copy{width:100%;padding:18px 18px 14px;border-top:1px dashed #345140;background:#13221a}
+.pulse .home-training-eyebrow{font-size:11px;color:#9af4b9;letter-spacing:1px;margin:0 0 12px}
+.command-label{display:block;color:#87ad96;font:11px Consolas,monospace;margin-bottom:6px}
+.pulse .home-training-copy h2{font-size:25px;letter-spacing:-.8px;color:#edfff2;text-shadow:none}
+.pulse .home-training-description{color:#a4bcac;text-shadow:none;font-size:12px;margin:8px 0 0}
+.pulse .home-training-start{margin:0;width:100%;border-radius:0;min-height:58px;justify-content:space-between;padding:12px 18px;background:#9af4b9;color:#0a2112;border-top:1px solid #9af4b9;box-shadow:none}
+.pulse .home-training-start>svg{display:none}
+.pulse .home-training-start strong{font-size:15px}
+.pulse .home-training-start:hover{background:#c4ffda}
+.execute-label{font:11px Consolas,monospace;letter-spacing:1px}
+.terminal-section-label{padding:15px 18px 0;color:#729984;font:10px Consolas,monospace;letter-spacing:1px}
+.pulse .pulse-week{padding:12px 18px 18px;margin:0;color:#8cab98}
+.pulse-week b{color:#c6f0d6;font-size:13px}
+.pulse-week i{border-radius:2px;background:#203329;color:#9ab5a5}
+.pulse-week .current i{outline:1px solid #9af4b9;color:#a3ffca}
+.pulse-week .logged i{background:#9af4b9;color:#16331f}
+.pulse-tools{gap:16px}
+.pulse-tools :is(.pulse-actions,.quick-projects,.pulse-links) button{background:transparent;color:#c5dfd0;border:0;border-bottom:1px solid #355042;border-radius:0;padding:15px 5px;box-shadow:none}
+.pulse-tools :is(.pulse-actions,.quick-projects,.pulse-links) button svg{color:#91f4bf;background:transparent;border-radius:0;padding:0}
+.pulse-tools button small{color:#84a18f}
+.pulse-tools :is(.pulse-actions,.quick-projects,.pulse-links) button:hover{background:#1b3225}
+.quick-projects h2{font:12px/1.6 Consolas,"Microsoft YaHei",monospace;color:#91c8a6;letter-spacing:.8px}
+.quick-projects>div{gap:0 16px}
+.pulse-tools .pulse-links button{font-size:12px;border:1px solid #2b4838;color:#94ba9f}
+body .pulse-tools .home-recent{background:#112019;border:1px solid #365342;border-radius:3px}
+body :is(.buddy-reward,.saved-record .buddy-reward,.saved-record .pulse-week){background:#11271b;border:1px solid #3a664a;border-radius:3px;color:#ddfbe7}
+body .buddy-reward small{color:#9ebfa9}
+body .buddy-reward strong{color:#b5ffd0}
+body .buddy-closet button{background:#13251b;border-color:#36533e;color:#b9d2c0;border-radius:3px}
+body .buddy-closet button[aria-pressed=true]{background:#23422b;border-color:#9af4b9;color:#b9ffd2}
+body .buddy-closet button:disabled{color:#89a18e}
+body .checkin-win svg{background:#9af4b9;color:#0d2917}
+@media(min-width:950px){.home-today-content.pulse{grid-template-columns:1.15fr 1fr}.pulse-tools{padding-top:8px}.pulse .home-training-copy{padding:20px}.companion-field{min-height:230px}}
+@media(max-width:360px){.pulse .buddy-stage .home-training-copy h2{font-size:23px}.companion-field{min-height:185px}.terminal-bar{font-size:9px;padding:8px}.pulse-tools :is(.pulse-actions,.quick-projects,.pulse-links) button{font-size:12px;padding:12px 3px}}
+/* Shared controls and training surfaces */
+body button{background-color:#192e24;color:#bfdcc9;border-radius:3px;box-shadow:none}
+body button:is(.primary-button,[type=submit]){background:#9af4b9;color:#0a2516;border-color:#9af4b9}
+body button[aria-pressed=true]{background-color:#284c35;color:#c4ffdb;border-color:#77c794}
+body :is(.personal-tabs,.project-tabs,.n-range,.n-date-nav,.period-tabs,.chart-tabs){background:#12241b;border:1px solid #385440;border-radius:3px}
+body :is(.personal-tabs,.project-tabs,.n-range,.n-date-nav,.period-tabs,.chart-tabs) button{background:#182b20;color:#a3bdad;border-radius:3px;box-shadow:none}
+body :is(.personal-tabs,.project-tabs,.n-range,.n-date-nav,.period-tabs,.chart-tabs) button[aria-pressed=true]{background:#2c5038;color:#c5ffda}
+body :is(.motion-demo,.movement-demo,.exercise-motion,.current-set-fields>div,.single-set,.bodyweight-note,.player-art,.player-progress,.set-progress,.journal-metrics,.personal-summary){background:#14261d;color:#bad9c5;border-color:#35533f;border-radius:4px}
+body :is(.player-art,.project-inline-motion) svg{background:#14261d;border-radius:3px}
+body :is(.player-art,.project-inline-motion) svg [stroke="#315cff"]{stroke:#9af4b9}
+body :is(.n-timeline-date,.n-timeline-record-energy,.n-meal-icon,.n-meal-badge){background:#243d2d;color:#b9eacb;border-color:#34523d}
+body .player-toggle{background:#9af4b9;color:#16331f}
+body input{background:#0b1710!important;color:#e1f6e7!important;border:1px solid #4a6e53!important}
+body .card{border-radius:5px}
+body .mobile-nav .nav-item.active{box-shadow:inset 0 2px #9af4b9}
+body .home-training-start{background:#9af4b9;color:#102a19}
+body .buddy-badge{background:transparent;color:#b7ffd0}
+.pulse .home-training-start .execute-label{margin:0;font-size:10px}
+@media(max-width:700px){.companion-field{min-height:160px;padding:9px}.buddy-badge .buddy-art{width:86px}.pulse .home-training-copy{padding:13px 16px}.pulse .home-training-eyebrow{margin-bottom:7px}.pulse .pulse-week{padding:9px 16px 13px}.terminal-section-label{padding-top:11px}.pulse-week ol{margin-top:9px}}
+body button.primary-button,body button[type=submit],body #current-set-form button[type=submit]{background:#9af4b9!important;color:#0a2516!important;box-shadow:none!important}
+body :is(.player-art,.project-inline-motion) svg path[stroke],body :is(.player-art,.project-inline-motion) svg line[stroke]{stroke:#91f4bf}
+
+/* Original handheld adventure theme */
+:root{color-scheme:light;--bg:#e6ead8;--paper:#fff9e7;--ink:#304b44;--muted:#637866;--line:#a9b69a;--blue:#427957;--blue-light:#e1ebce;--green:#427957;--orange:#ab744d}
+body{background:#e6ead8;background-image:radial-gradient(#52694f10 1px,transparent 1px);background-size:6px 6px;color:#304b44;font-family:"Cascadia Mono",Consolas,"Microsoft YaHei",monospace}
+body :is(.sidebar,.topbar,.mobile-nav,dialog,.card,.profile-reminder,.settings-section,.profile-button){background:#fff9e7;color:#304b44;border-color:#a9b69a}
+body :is(.subtitle,.small-label,.breadcrumb,.eyebrow,.nav-label,footer,small){color:#637866}
+body :is(button,.secondary-button,.text-button,.nav-item,.date-chip,.demo-tag,.close-button,.profile-button){background:#e6edcf;color:#385443;border-color:#9eaf8d;box-shadow:none}
+body :is(input,select,textarea),body input{background:#fffdf1!important;color:#304b44!important;border-color:#95a88b!important}
+body button.primary-button,body button[type=submit],body #current-set-form button[type=submit]{background:#3e7758!important;color:#fffce9!important;border-color:#375747}
+body :is(.nav-item.active,.nav-item[aria-current=page]){background:#d3e5b9;color:#315e42;box-shadow:inset 3px 0 #487650}
+body :is(.home-plan-card,.home-plan-day,.home-plan-date,.home-plan-week,.home-view-tabs,.journal-views,.journal-view,.journal-panel,.history-row,.record-exercise,.project-entry,.project-frequent,.project-search-fields,.workout-player,.player-art,.calorie-preview,.training-cart-item,.training-product,.mode-quick-choice,.project-choice,.settings-actions,.n-training-advice,.n-meal-card,.n-food-card,.n-day-summary,.motion-demo,.movement-demo,.exercise-motion,.current-set-fields>div,.single-set,.bodyweight-note,.player-progress,.set-progress,.journal-metrics,.personal-summary){background-color:#fff9e7;color:#304b44;border-color:#a9b69a}
+body :is(.personal-tabs,.project-tabs,.n-range,.n-date-nav,.period-tabs,.chart-tabs){background:#dee7c9;border-color:#a5b592}
+body :is(.personal-tabs,.project-tabs,.n-range,.n-date-nav,.period-tabs,.chart-tabs) button{background:#e7ecd6;color:#52705b}
+body button[aria-pressed=true],body :is(.personal-tabs,.project-tabs,.n-range,.n-date-nav,.period-tabs,.chart-tabs,.journal-views) button[aria-pressed=true]{background:#bdd4a0;color:#294d37;border-color:#789167}
+body :is(.history-icon,.mode-quick-icon,.project-icon,.record-type,.n-timeline-date,.n-timeline-record-energy,.n-meal-icon,.n-meal-badge){background:#e1e9cb;color:#3e7150}
+body :is(.brand-mark,.avatar,.player-toggle){background:#4b7c58;color:#fff9e7}
+body :is(.brand-dot,.text-button,.chevron){color:#426c4b}
+body :is(.progress,.player-track,.buddy-meter){background:#c5d2b6}
+body :is(.progress,.player-track,.buddy-meter)>i{background:#e8b86d}
+body :is(button,a,input,select,textarea):focus-visible{outline:3px solid #b47b37;outline-offset:3px}
+body dialog{border:3px solid #435d4c;outline:2px solid #fbf5dd;outline-offset:-6px;border-radius:5px}
+body dialog::backdrop{background:#203f38ad}
+body .dialog-header{border-color:#b6c2a2}
+body .toast{background:#fff9e7;color:#304b44;border-color:#506e51}
+body :is(.buddy-reward,.saved-record .buddy-reward,.saved-record .pulse-week){background:#e7edd1;color:#304b44;border-color:#7f9b73}
+body .buddy-reward strong{color:#355f40}body .buddy-reward small{color:#526c50}
+body .buddy-closet button{background:#fff9e7;color:#3d5f49;border-color:#9baa8b}
+body .buddy-closet button[aria-pressed=true]{background:#d6e4bc;color:#375b40;border-color:#57754c}
+body .buddy-closet button:disabled{color:#76826c}
+body .checkin-win svg{background:#b2d497;color:#37513e}
+body :is(.player-art,.project-inline-motion) svg{background:#ecf0da}
+body :is(.player-art,.project-inline-motion) svg path[stroke],body :is(.player-art,.project-inline-motion) svg line[stroke]{stroke:#527d56}
+body:has(.game-home) .topbar,body:has(.game-home) .mobile-nav,body:has(.game-home) footer{display:none}
+body:has(.game-home) #app{padding:0}
+body:has(.game-home) .workspace{background:transparent}
+.game-home{max-width:620px;margin:0 auto;padding:20px 16px 28px;color:#304b44}
+.camp-title{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 18px}
+.camp-kicker{font-size:10px;letter-spacing:1.8px;color:#6a7f64}
+.camp-title h1{font-size:20px;letter-spacing:1px;margin:4px 0 0}
+.camp-date{font:12px Consolas,monospace;border-left:1px solid #aab99b;padding-left:12px;white-space:nowrap}
+.camp-screen{border:4px solid #3a5848;outline:1px solid #b0bf9b;outline-offset:3px;background:#fff9e7;box-shadow:0 5px 0 #b6c5a3;border-radius:5px;overflow:hidden}
+.camp-hud{display:flex;justify-content:space-between;align-items:center;gap:6px;background:#f8f3d8;color:#4b634b;padding:6px 10px;border-bottom:3px solid #496850;font-size:11px}
+body .camp-menu-button{background:transparent;color:#3b5944;padding:8px 10px;min-height:40px;font-size:13px;font-weight:bold}
+.camp-world{position:relative;width:100%;aspect-ratio:320/230;isolation:isolate;background:#a9cb88;overflow:hidden}
+.camp-map{width:100%;height:100%;display:block}
+body .camp-character{position:absolute;left:43.75%;top:45%;width:12.5%;height:auto;aspect-ratio:40/44;background:transparent;padding:0;border:0;filter:drop-shadow(0 2px 0 #637e4525);border-radius:0}
+.camp-character svg{display:block;width:100%;height:100%}
+.camp-nameplate{position:absolute;top:31%;left:37%;background:#fff9e7e8;color:#3b5847;border:2px solid #5e7c58;padding:4px 8px;font-size:10px;min-width:88px;box-shadow:2px 2px #60754c35}
+.camp-nameplate .buddy-meter{width:100%;height:4px;margin-top:4px;background:#cbd8b0}
+.camp-location{position:absolute;bottom:10px;right:10px;font-size:10px;color:#f9f7d9;background:#4c7052e8;padding:4px 8px}
+.camp-dialogue{position:relative;min-height:121px;padding:19px 18px 13px;border-top:4px solid #47624d;background:#fff9e7;box-shadow:inset 0 0 0 3px #d5dcc0}
+.camp-speaker{position:absolute;left:14px;top:-11px;padding:1px 10px;background:#486d51;color:#fffbe4;font-size:11px}
+.camp-dialogue h2{font-size:20px;margin:0 0 6px;color:#304b44;line-height:1.4}
+.camp-dialogue p{margin:0;font-size:12px;color:#5b6e56;line-height:1.7}
+.camp-dialogue small{font-size:10px;display:block;margin-top:8px}
+.camp-dialogue-cursor{position:absolute;bottom:12px;right:16px;font-size:10px;color:#638251}
+.camp-command{padding:9px 12px;border-top:1px solid #c5ceb1}
+body .camp-command button{display:flex;justify-content:center;gap:12px;width:100%;min-height:48px;background:#427154;color:#fffce9;border:2px solid #365641;border-bottom-width:4px;border-radius:3px;font-size:15px;font-weight:700;letter-spacing:1px}
+.camp-command button:hover{background:#345f44}
+.camp-command button:active{transform:translateY(1px)}
+.camp-log{padding:0 15px 12px;background:#f0f1d9}
+.camp-log .pulse-week{margin:0;padding-top:10px;border-top:1px dashed #b4c29f;color:#7d8c70}
+.camp-log .pulse-week b{color:#456144;font-size:12px}
+.camp-log .pulse-week>div>span{font-size:10px}
+.camp-log .pulse-week ol{margin-top:9px;gap:2px}
+.camp-log .pulse-week li{font-size:10px;color:#6e815f}
+.camp-log .pulse-week i{background:#e0e6c7;color:#617752;border-radius:3px;width:26px;height:26px;font-size:11px}
+.camp-log .pulse-week .current i{outline:2px solid #66894c;color:#3d673d}
+.camp-log .pulse-week .logged i{background:#6c9654;color:#fffee3}
+.camp-save-note{text-align:center;margin:15px 0 0;color:#6a7e60;font-size:10px;letter-spacing:.5px}
+.camp-menu-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body .camp-menu-list button{position:relative;display:flex;flex-direction:column;align-items:start;padding:13px 17px 13px 12px;background:#f0f0d7;border:1px solid #a5b792;min-height:76px;text-align:left;gap:5px;color:#34563f}
+.camp-menu-list button b{font-size:14px}
+.camp-menu-list button small{font-size:10px}
+.camp-menu-list button span{position:absolute;right:7px;top:30px}
+.camp-menu-list button:hover{background:#dce9bf}
+.camp-plan-back button{min-height:44px;margin-bottom:14px;padding:8px 14px}
+@media(max-width:360px){.game-home{padding:15px 12px 20px}.camp-title{padding-bottom:13px}.camp-title h1{font-size:17px}.camp-kicker{font-size:9px}.camp-hud{padding:2px 8px}.camp-dialogue{min-height:114px;padding:16px 13px 10px}.camp-dialogue h2{font-size:19px}.camp-log{padding:0 10px 10px}.camp-log .pulse-week i{width:24px;height:24px}.camp-save-note{font-size:9px}.camp-menu-list button{padding:12px 14px 12px 8px}}
+@media(min-width:950px){.game-home{padding-top:30px;max-width:570px}.camp-world{aspect-ratio:320/185}.camp-map{object-fit:cover}.camp-character{top:43%}.camp-nameplate{top:29%}}
+@media(prefers-reduced-motion:no-preference){.camp-dialogue-cursor{animation:camp-cursor 1.4s steps(2,end) infinite}.camp-character svg{animation:camp-breathe 2.5s steps(2,end) infinite}@keyframes camp-cursor{50%{opacity:0}}@keyframes camp-breathe{50%{transform:translateY(-1px)}}}
+body:has(.game-home) .sidebar{display:none}
+body:has(.game-home) .workspace{margin-left:0}
+body .sidebar .nav-item,body .sidebar .profile-button,body dialog .close-button{background:#e6edcf;color:#385443;border-color:#9eaf8d}
+body .sidebar .nav-item.active{background:#cddfb3;color:#304e37}
+body .camp-menu-button:hover{background:#e1e8c7}
+
+/* Camp exploration and saved-session adventure progression */
+body .camp-world{aspect-ratio:320/224;cursor:crosshair;touch-action:manipulation}
+.camp-world .camp-map{pointer-events:none}
+.camp-world .camp-character{transform:translate(-50%,-88%);width:12.5%;top:60.7%;left:47.5%;z-index:2;cursor:pointer;transition:left 65ms linear,top 65ms linear}
+.camp-world .camp-nameplate{transform:translateX(-50%);pointer-events:none;z-index:3;min-width:70px;padding:3px 5px;font-size:8px;top:38.7%;left:47.5%}
+.camp-world .camp-location{left:5px;right:5px;bottom:5px;text-align:center;font-size:9px;padding:4px 3px;pointer-events:none;background:#385743e8}
+.camp-world[data-region=brook] .camp-map{filter:hue-rotate(15deg)}
+.camp-world[data-region=hill] .camp-map{filter:sepia(.15) saturate(.85)}
+.camp-world[data-region=ruins] .camp-map{filter:sepia(.3) hue-rotate(-22deg)}
+.camp-world[data-region=snow] .camp-map{filter:saturate(.4) brightness(1.1)}
+.camp-world[data-region=summit] .camp-map{filter:sepia(.2) brightness(1.08)}
+.camp-world:focus-visible{outline:3px solid #c8954e;outline-offset:-3px}
+body .adventure-summary{padding:15px;background:#edf0d7;border:1px solid #a1b88d;margin:0 0 14px;border-radius:4px}
+.adventure-summary h3{margin:4px 0 8px;font-size:20px}
+.adventure-summary p{font-size:13px;margin:0 0 8px}
+.adventure-summary small{font-size:12px}
+.adventure-regions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body .adventure-regions button{display:flex;gap:9px;align-items:center;text-align:left;border:1px solid #9dae8b;padding:10px 7px;background:#f3f2da;min-height:66px}
+body .adventure-regions button[aria-pressed=true]{background:#cddfb4;border:2px solid #55794e}
+body .adventure-regions button:disabled{opacity:.72;color:#5c6c58;background:repeating-linear-gradient(135deg,#e5e8d5 0 4px,#ececd9 4px 8px)}
+.region-number{font:bold 16px Consolas,monospace;color:#69855e}
+.adventure-regions b{font-size:13px}
+.adventure-regions small{display:block;font-size:10px;margin-top:4px}
+.adventure-week-heading{display:flex;justify-content:space-between;align-items:center;margin:16px 0 4px;gap:8px}
+.adventure-week-heading h3{font-size:16px;margin:0}
+.adventure-week{list-style:none;padding:0;margin:0 0 18px}
+.adventure-week li{position:relative}
+.adventure-week li:not(:last-child):before{content:"";position:absolute;left:19px;top:38px;bottom:-8px;border-left:2px dashed #9ab180}
+body .adventure-week button{display:flex;gap:12px;align-items:center;text-align:left;padding:8px 3px;width:100%;min-height:63px;background:transparent;color:#36533f}
+.adventure-week button[aria-current=date]{background:#edf0d6;box-shadow:inset 3px 0 #648d50}
+.adventure-week b{font-size:13px}
+.adventure-week small{display:block;font-size:10px;margin-top:4px}
+.route-node{position:relative;z-index:1;display:grid;place-items:center;flex:none;width:32px;height:32px;background:#fffbe5;border:2px solid #839e71;box-shadow:2px 2px #c3d0ac;border-radius:50%;font-size:12px}
+.route-node.cleared{background:#648e50;color:white}
+body .adventure-unlock{background:#e7e8c8;border:2px solid #b5975d;padding:12px;color:#5f653e;font-size:14px;margin:12px 0}
+.adventure-unlock button{display:block;min-height:44px}
+.battle-scene{border:2px solid #647d58;background:#f0f0d8;border-radius:4px;overflow:hidden;margin:0 0 15px}
+.battle-topline{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;padding:7px 9px;background:#dce6c3;color:#52694a;font-size:9px}
+.battle-topline b{font-size:10px}
+.battle-field{position:relative;height:168px;background:linear-gradient(#b8d4ae 0 50%,#c8d9a5 50% 100%);isolation:isolate}
+.battle-field:before,.battle-field:after{content:"";position:absolute;width:102px;height:29px;border-radius:50%;background:#a3bf88;border:3px solid #afc798;z-index:-1}
+.battle-field:before{left:10px;bottom:12px}
+.battle-field:after{right:12px;top:67px}
+.battle-enemy-stats{position:absolute;left:9px;top:12px;width:54%;max-width:190px;background:#fff8dc;border:2px solid #6a8059;padding:6px 8px;box-shadow:3px 3px #78906d40}
+.battle-enemy-stats b,.battle-hero-stats b{display:block;font-size:12px;line-height:1.4}
+.battle-enemy-stats small,.battle-hero-stats small{display:block;font-size:9px;color:#637d55;margin-top:3px}
+.battle-hp{height:6px;background:#b7c8a2;overflow:hidden;border-radius:3px;margin-top:5px}
+.battle-hp i{display:block;height:100%;background:#c69758;transition:width .4s}
+.battle-target{position:absolute;right:24px;top:22px;width:74px}
+.battle-target svg,.battle-hero svg{display:block;width:100%;height:auto}
+.battle-hero{position:absolute;bottom:16px;left:22px;width:60px;transform:scaleX(-1)}
+.battle-hero-stats{position:absolute;right:9px;bottom:12px;background:#fff8dc;border:2px solid #6a8059;padding:7px 9px;width:59%;max-width:220px;box-shadow:3px 3px #78906d40}
+.battle-log{margin:0;background:#fff9e7;border-top:2px solid #71845a;color:#52684b;padding:9px 11px;font-size:12px;line-height:1.6;min-height:52px}
+.current-exercise-heading{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.current-exercise-heading button{min-height:44px;font-size:12px}
+.battle-scene+.single-set h3{font-size:20px}
+@media(max-width:360px){.battle-field{height:148px}.battle-target{right:11px;top:24px;width:66px}.battle-hero{width:49px;left:15px;bottom:14px}.battle-hero-stats{padding:5px 6px;right:5px;width:62%}.battle-log{font-size:11px;padding:8px}.adventure-regions{gap:6px}.adventure-regions button{gap:6px}.adventure-week b{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.battle-hit .battle-hero{animation:battle-strike .45s ease-out}.battle-hit .battle-target{animation:battle-impact .45s steps(3,end)}@keyframes battle-strike{45%{transform:translate(22px,-7px) scaleX(-1)}}@keyframes battle-impact{40%{transform:translateX(8px);opacity:.5}70%{transform:translateX(-4px);opacity:1}}}
+@media(prefers-reduced-motion:reduce){.camp-world .camp-character{transition:none}}
+/* Keep battle commands and post-training rewards readable on narrow displays. */
+body .dialog-content .text-button,body .dialog-content .secondary-button{background:#e6edcf;color:#385443;border-color:#9eaf8d}
+body .saved-record .pulse-week{background:#e7edd1;color:#65795b}
+body .saved-record .pulse-week b{color:#355742}
+body .saved-record .pulse-week li{color:#526b4c}
+body .saved-record .pulse-week i{background:#d3dfb9;color:#49663f}
+body .saved-record .pulse-week .current i{outline-color:#66894c;color:#3d673d}
+body .saved-record .pulse-week .logged i{background:#6c9654;color:#fffde4}
+body .saved-record .subtitle,body .saved-record .small-label{color:#637458}
+body .battle-topline .battle-demo{font-size:10px;padding:4px 6px;min-height:32px}
+.workout-player:has(.battle-scene) .player-meta{margin-bottom:8px}
+.workout-player:has(.battle-scene) .single-set{padding-top:10px;margin-top:0}
+.workout-player:has(.battle-scene) .current-exercise-heading h3{margin:4px 0;font-size:23px}
+.workout-player:has(.battle-scene) .single-set>.subtitle{margin:3px 0 12px}
+@media(max-width:430px){
+ #workout-dialog:has(.battle-scene) .dialog-content{padding:16px}
+ .battle-field{height:142px}
+ .battle-target{width:64px;top:17px}
+ .battle-hero{width:50px;bottom:12px}
+ .battle-topline{padding:4px 7px}
+ .battle-log{min-height:42px;font-size:11px;padding:7px 9px}
+ .workout-player:has(.battle-scene) .current-set-fields{margin-bottom:10px}
+}
+@media(max-width:360px){.battle-field{height:130px}.battle-hero{width:45px}.battle-enemy-stats{top:8px;padding:4px 6px}.battle-hero-stats{bottom:8px}.battle-target{width:58px}}
+#workout-dialog .saved-record p.subtitle,#workout-dialog .saved-record p.small-label{color:#596f50}
+#workout-dialog .player-toggle small{color:#fff8e4}
+
+/* Local encounters and territory */
+.camp-world .territory{filter:drop-shadow(0 1px 0 #99723e)}
+.territory-reward{padding:10px 12px;background:#fff2c9;border-left:4px solid #c3973f;color:#5f5432;margin:12px 0;font-size:14px}
+.territory-reward small{display:block;margin:4px 0 0;color:#645530;font-size:12px}
+.region-progress{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:#445b3d}
+.territory-meter{background:#c9d2b0;height:8px;border:1px solid #a8b28e;margin:6px 0 10px;border-radius:2px}
+.territory-meter i{display:block;height:100%;background:#d9ac48}
+.battle-field[data-region=brook]{background:linear-gradient(#b4dcdb 50%,#89c1bd 50%)}
+.battle-field[data-region=hill]{background:linear-gradient(#c8dbee 50%,#bbcf94 50%)}
+.battle-field[data-region=ruins]{background:linear-gradient(#e1cba6 50%,#c8ac85 50%)}
+.battle-field[data-region=snow]{background:linear-gradient(#c9ddec 50%,#edf5ff 50%)}
+.battle-field[data-region=summit]{background:linear-gradient(#ffda96 50%,#d0bb94 50%)}
+.battle-field:is([data-region=brook],[data-region=snow]):before,.battle-field:is([data-region=brook],[data-region=snow]):after{background:#a9cbd1;border-color:#b6d5d9}
+.battle-target svg{filter:drop-shadow(0 2px 0 #44524344)}
+.camp-dialogue small{font-size:12px;color:#48684b}
+.camp-hud>span{font-weight:700;font-size:13px}

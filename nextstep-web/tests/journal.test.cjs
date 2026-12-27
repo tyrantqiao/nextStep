@@ -136,7 +136,7 @@ test('range switch updates statistics without recreating the page or navigation'
 
 test('month calendar has one cell per day and sums daily sessions without example data',()=>{const a=app();a.run("period='month';records=[{date:localDate(),minutes:10,sets:1,volume:0},{date:localDate(),minutes:25,sets:1,volume:0}]");assert.equal(a.run('monthDays().find(d=>d.date===localDate()).count'),2);assert.equal(a.run('monthDays().find(d=>d.date===localDate()).level'),2);assert.equal(a.run('monthDays().reduce((n,d)=>n+d.minutes,0)'),35);assert.equal(a.run("(monthlyCalendar().match(/data-calendar-date=/g)||[]).length"),a.run('monthDays().length'));assert.match(a.run('calendarDetail(localDate())'),/2 次记录 · 整次 35 分钟/)});
 
-test('today keeps saved activity separate from the current strength plan',()=>{const a=app();a.run("saveProfile({...profileDefaults,name:'用户',height:'175',weight:'70',goal:'增肌',frequency:'每周 3 次',lifestyle:'久坐为主',experience:'刚开始',duration:'30',equipment:'徒手 / 家中'});profile.trainingPlan.days[(new Date().getDay()+6)%7]={name:'今日测试计划',items:nextSession().items}");const html=a.run('today()');assert.match(html,/今日计划待练/);assert.doesNotMatch(html,/data-action="today-plan"/);a.run('homeLaunchDialog()');assert.match(a.element('workout-content').innerHTML,/data-action="today-plan"/);a.run("records=[{id:1,name:'自由练',date:localDate(),mode:'free',minutes:5,sets:1,volume:0}]");assert.match(a.run('today()'),/今日记录/);a.run('homeLaunchDialog()');assert.match(a.element('workout-content').innerHTML,/data-action="today-plan"/);assert.equal(a.run('weeklyPlanProgress()'),0)});
+test('today keeps saved activity separate from the current strength plan',()=>{const a=app();a.run("saveProfile({...profileDefaults,name:'用户',height:'175',weight:'70',goal:'增肌',frequency:'每周 3 次',lifestyle:'久坐为主',experience:'刚开始',duration:'30',equipment:'徒手 / 家中'});profile.trainingPlan.days[(new Date().getDay()+6)%7]={name:'今日测试计划',items:nextSession().items}");const html=a.run('today()');assert.match(html,/今日计划待练/);assert.doesNotMatch(html,/data-action="today-plan"/);a.run('homeLaunchDialog()');assert.match(a.element('workout-content').innerHTML,/data-action="today-plan"/);a.run("records=[{id:1,name:'自由练',date:localDate(),mode:'free',minutes:5,sets:1,volume:0}]");assert.match(a.run('today()'),/已保存 1 次/);a.run('homeLaunchDialog()');assert.match(a.element('workout-content').innerHTML,/data-action="today-plan"/);assert.equal(a.run('weeklyPlanProgress()'),0)});
 test('training mode selection does not start a timer and free training needs no plan',()=>{const a=app();a.run('workoutModeDialog()');assert.equal(a.run('draft'),null);assert.match(a.element('workout-content').innerHTML,/立即开始计时/);assert.match(a.element('workout-content').innerHTML,/补记已完成运动/);assert.equal(a.run("startFreeWorkout({exercise:'自选划船',sets:'2',reps:'12',weight:'5'})"),true);assert.equal(a.run('draft.mode'),'free');assert.equal(a.run('draft.items[0].sets.length'),2);assert.ok(a.run('draft.startedAt')>0);a.run("startFreeWorkout({exercise:'自选深蹲',sets:'3',reps:'10',type:'bodyweight',weight:''})");assert.equal(a.run('draft.items.length'),2);a.run('completeSet(0);saveSetFeedback();finishWorkout()');assert.equal(a.run('records[0].mode'),'free');assert.equal(a.run('records[0].name'),'自由训练');assert.equal(a.run('records[0].volume'),0)});
 test('rest countdown persists across reload and duplicate completion is ignored',()=>{const a=app();a.run("startFreeWorkout({exercise:'俯卧撑',sets:'2',reps:'10',type:'bodyweight',weight:''});changeWorkoutRest(120);completeSet(0);saveSetFeedback()");assert.ok(a.run('draft.restEnd-Date.now()')>118000);assert.ok(a.run('draft.items[0].sets[0].completedAt')>0);const initial=Object.fromEntries([...a.storage.entries()].map(([k,v])=>[k,JSON.parse(v)]));const resumed=app(initial);assert.equal(resumed.run('restEnd'),a.run('draft.restEnd'));resumed.run('completeSet(0);saveSetFeedback()');assert.equal(resumed.run('restEnd'),a.run('draft.restEnd'));assert.equal(resumed.run('draft.items[0].sets[0].done'),true);resumed.run('endRest()');assert.equal(resumed.run('restEnd'),0)});
 test('workout elapsed time is measured from explicit start',()=>{const a=app();a.run("startFreeWorkout({exercise:'划船',sets:'1',reps:'10',weight:'5'});draft.startedAt=Date.now()-125000");assert.match(a.run('elapsedText()'),/^00:02:05$/);a.run('completeSet(0);saveSetFeedback();finishWorkout()');assert.equal(a.run('records[0].minutes'),2);assert.ok(a.run('records[0].seconds')>=125);assert.ok(a.run('records[0].endedAt-records[0].startedAt')>=125000)});
@@ -168,7 +168,7 @@ test('legacy saved draft is reconciled without deleting unrelated draft',()=>{co
 test('name-only edit preserves seconds and original timestamps',()=>{const a=app();a.run("startFreeWorkout({exercise:'俯卧撑',type:'bodyweight',sets:'1',reps:'10'});draft.startedAt=Date.now()-125000;completeSet(0);saveSetFeedback();finishWorkout()");const before=a.run('({...records[0]})');a.context.editValues={name:'新名称',date:before.date,minutes:String(before.minutes),feeling:'合适','reps-0-0':'10'};assert.equal(a.run('updateRecord(String(records[0].id),editValues)'),true);assert.equal(a.run('records[0].seconds'),before.seconds);assert.equal(a.run('records[0].startedAt'),before.startedAt);assert.equal(a.run('records[0].endedAt'),before.endedAt);a.context.editValues.minutes='3';a.run('updateRecord(String(records[0].id),editValues)');assert.equal(a.run('records[0].seconds'),180)});
 test('edited date retains workout identity for stale draft reconciliation',()=>{const a=app();a.run("startFreeWorkout({exercise:'俯卧撑',type:'bodyweight',sets:'1',reps:'10'});completeSet(0);saveSetFeedback()");const old=JSON.parse(a.storage.get('nextstep.draft'));a.run('finishWorkout();delete records[0].workoutId');a.context.editValues={name:'改日期',date:'2000-01-01',minutes:'1','reps-0-0':'10'};a.run('updateRecord(String(records[0].id),editValues)');const b=app({'nextstep.records':JSON.parse(a.storage.get('nextstep.records')),'nextstep.draft':old});assert.equal(b.run('draft'),null)});
 test('invalid set input stays visible and does not rerender or persist',()=>{const a=app();a.run("startFreeWorkout({exercise:'哑铃划船',type:'weighted',sets:'2',reps:'10',weight:'5'})");const html=a.element('workout-content').innerHTML,persisted=a.storage.get('nextstep.draft');let invalid=false;const el={dataset:{set:'0',field:'weight'},value:'0',min:'0.5',max:'1000',setAttribute(){invalid=true},removeAttribute(){invalid=false}};a.context.inputProbe=el;a.run("persistSetInput({target:inputProbe,type:'change'})");assert.equal(el.value,'0');assert.equal(invalid,true);assert.equal(a.element('workout-content').innerHTML,html);assert.equal(a.storage.get('nextstep.draft'),persisted);el.value='7.5';a.run("persistSetInput({target:inputProbe,type:'input'})");assert.equal(invalid,false);assert.equal(a.run('draft.items[0].sets[0].weight'),7.5)});
-test('bodyweight details and ended home state have meaningful labels',()=>{const a=app();a.run("startFreeWorkout({exercise:'俯卧撑',type:'bodyweight',sets:'1',reps:'10'});completeSet(0);saveSetFeedback()");assert.match(a.run('today()'),/训练结束，等待保存/);assert.match(a.run('today()'),/>完成保存</);a.run('finishWorkout();recordDialog(String(records[0].id))');const html=a.element('workout-content').innerHTML;assert.doesNotMatch(html,/<td>(null|undefined)</);assert.match(html,/<td>—</);assert.match(html,/<td>未反馈</)});
+test('bodyweight details and ended home state have meaningful labels',()=>{const a=app();a.run("startFreeWorkout({exercise:'俯卧撑',type:'bodyweight',sets:'1',reps:'10'});completeSet(0);saveSetFeedback()");assert.match(a.run('today()'),/训练结束，等待保存/);assert.match(a.run('today()'),/aria-label="完成保存"/);a.run('finishWorkout();recordDialog(String(records[0].id))');const html=a.element('workout-content').innerHTML;assert.doesNotMatch(html,/<td>(null|undefined)</);assert.match(html,/<td>—</);assert.match(html,/<td>未反馈</)});
 test('preparation and replacement dialogs provide return actions',()=>{const a=app();a.run('freeSetup()');assert.match(a.element('workout-content').innerHTML,/data-action="back-mode"/);a.run("startFreeWorkout({exercise:'俯卧撑',type:'bodyweight',sets:'2',reps:'10'});swapDialog()");assert.match(a.element('workout-content').innerHTML,/data-action="back-workout"/);a.run('freeSetup()');assert.match(a.element('workout-content').innerHTML,/data-action="back-workout"/)});
 
 test('plan day switch replaces only plan sections and restores selected focus',()=>{const a=app();a.run("saveProfile({...profileDefaults,name:'用户',height:'175',weight:'70',goal:'增肌',frequency:'每周 3 次',lifestyle:'久坐为主',experience:'刚开始',duration:'30',equipment:'徒手 / 家中'});render('plan')");const before=a.element('app').innerHTML;let replaced=[],focused=false;const nodes={'.plan-days':{replaceWith(node){replaced.push(node)}},'.wide-grid':{replaceWith(node){replaced.push(node)}},'[data-day="5"]':{focus(options){focused=options.preventScroll}}};a.element('app').querySelector=()=>({querySelector:selector=>nodes[selector]});a.context.document.createElement=()=>({content:{querySelector:selector=>selector}});a.run('changePlanDay(5)');assert.equal(a.run('planDay'),5);assert.equal(a.element('app').innerHTML,before);assert.deepEqual(replaced,['.plan-days','.wide-grid']);assert.equal(focused,true)});
@@ -218,7 +218,7 @@ test('journal switching only changes visibility and preserves data and range',()
 test('combined home distinguishes plan rest and completed dates without counting extra sports as plan',()=>{const a=app();a.run("saveProfile({...profileDefaults,name:'用户',height:'175',weight:'70',goal:'增肌',frequency:'每周 3 次',lifestyle:'久坐为主',experience:'刚开始',duration:'30',equipment:'徒手 / 家中'});profile.trainingPlan.days[(new Date().getDay()+6)%7]={name:'休息与自由活动',items:[]}");assert.match(a.run('today()'),/今日计划休息/);assert.match(a.run('homePlanPage()'),/本周计划/);a.run("profile.trainingPlan.days[(new Date().getDay()+6)%7]={name:'今日动作',items:nextSession().items}");assert.match(a.run('today()'),/今日计划待练/);a.run('homeLaunchDialog()');assert.match(a.element('workout-content').innerHTML,/data-action="today-plan"/);a.run("records=[{id:1,mode:'plan',date:localDate(),minutes:10,sets:1,volume:100}]");assert.match(a.run('today()'),/今日已按计划训练/);assert.doesNotMatch(a.run('today()'),/data-action="today-plan"/)});
 test('today start uses today plan even after previewing another day and old plan routes use combined home',()=>{const a=app();a.run("saveProfile({...profileDefaults,name:'用户',height:'175',weight:'70',goal:'增肌',frequency:'每周 7 次',lifestyle:'久坐为主',experience:'刚开始',duration:'30',equipment:'徒手 / 家中'});profile.trainingPlan.days[(new Date().getDay()+6)%7].name='今天专属';planDay=((new Date().getDay()+6)%7+1)%7;render('today')");a.listeners.get('click')[0]({target:{closest(){return {dataset:{action:'today-plan'}}}}});assert.equal(a.run('draft.name'),'今天专属');assert.match(a.run('today()'),/继续训练/);a.run("navigate('plan')");assert.equal(a.run('currentPage'),'today');assert.equal(a.context.location.hash,'today');assert.equal(a.run('pages.length'),4)});
 
-test('home uses parallel views with a compact dashboard and links to detailed statistics',()=>{const a=app();assert.match(a.run('today()'),/data-home-view="plan"/);assert.doesNotMatch(a.run('today()'),/<details|home-week-review|stats-grid/);assert.match(a.run('today()'),/data-action="view-progress"/);a.run('openWeeklyPlanDialog()');assert.match(a.element('app').innerHTML,/按偏好生成默认计划/);assert.equal(a.element('workout-dialog').open,false);assert.doesNotMatch(a.run('today()'),/<details/);a.listeners.get('click')[0]({target:{closest(){return {dataset:{action:'view-progress'}}}}});assert.equal(a.run('currentPage'),'training');assert.equal(a.run('journalView'),'progress');assert.equal(a.run('records.length'),0);assert.equal(a.run('draft'),null)});
+test('camp menu gives access to plans and statistics while home stays compact',()=>{const a=app();assert.match(a.run('today()'),/data-action="game-menu"/);a.run('gameMenu()');assert.match(a.element('workout-content').innerHTML,/data-action="adventure-route"/);a.run('adventureDialog()');assert.match(a.element('workout-content').innerHTML,/data-action="weekly-plan"/);assert.doesNotMatch(a.run('today()'),/<details|home-week-review|stats-grid/);a.run('gameMenu()');assert.match(a.element('workout-content').innerHTML,/data-action="view-progress"/);a.run('openWeeklyPlanDialog()');assert.match(a.element('app').innerHTML,/按偏好生成默认计划/);assert.equal(a.element('workout-dialog').open,false);assert.doesNotMatch(a.run('today()'),/<details/);a.listeners.get('click')[0]({target:{closest(){return {dataset:{action:'view-progress'}}}}});assert.equal(a.run('currentPage'),'training');assert.equal(a.run('journalView'),'progress');assert.equal(a.run('records.length'),0);assert.equal(a.run('draft'),null)});
 
 test('mode selection has no rest setting and explicit action rest stays with its exercise',()=>{const a=app();a.run('workoutModeDialog()');assert.doesNotMatch(a.element('workout-content').innerHTML,/workout-rest|组间休息/);a.run("startSession();startFreeWorkout({exercise:'俯卧撑',type:'bodyweight',sets:'2',reps:'10'});startFreeWorkout({exercise:'深蹲',type:'bodyweight',sets:'2',reps:'10'});selectedExercise=0;changeWorkoutRest(120)");assert.equal(a.run('draft.items[0].restSeconds'),120);assert.equal(a.run('draft.items[1].restSeconds'),90);a.run('selectedExercise=0;completeSet(0);saveSetFeedback()');assert.ok(a.run('Math.abs(restEnd-Date.now()-120000)')<100);const b=app({'nextstep.draft':JSON.parse(a.storage.get('nextstep.draft'))});assert.equal(b.run('draft.items[0].restSeconds'),120);assert.equal(b.run('draft.items[1].restSeconds'),90)});
 
@@ -236,14 +236,21 @@ test('bodyweight arm choices include push-up variants while preserving their pri
 
 test('expanded muscle search includes compound actions and existing custom names retain their metadata',()=>{const a=app();assert.ok(a.run("matchingProjects('free','手部','徒手').some(e=>e.name==='俯卧撑')"));a.run("profile.customExercises=[{name:'徒手深蹲',muscle:'下肢',equipment:'自定义',type:'weighted',reference:3,custom:true}]");assert.equal(a.run("allExercises().filter(e=>e.name==='徒手深蹲').length"),1);assert.equal(a.run("exerciseInfo({name:'徒手深蹲'}).type"),'weighted')});
 
-test('selected motion survives renamed free action and remains visible during set rest and pause',()=>{const a=app();a.run("startFreeWorkout({exercise:'我的俯卧撑',motionKey:'俯卧撑',type:'bodyweight',sets:'2',reps:'10'})");assert.equal(a.run('draft.items[0].motionKey'),'俯卧撑');assert.match(a.element('workout-content').innerHTML,/俯卧撑循环动作示意/);a.run('completeSet(0);saveSetFeedback()');assert.match(a.element('workout-content').innerHTML,/rest-step/);assert.match(a.element('workout-content').innerHTML,/俯卧撑循环动作示意/);a.run('toggleWorkoutPause()');assert.match(a.element('workout-content').innerHTML,/俯卧撑循环动作示意/);});
+test('selected motion survives renamed free action and is accessible during turns, rest and pause',()=>{
+ const a=app();a.run("startFreeWorkout({exercise:'我的俯卧撑',motionKey:'俯卧撑',type:'bodyweight',sets:'2',reps:'10'})");
+ assert.equal(a.run('draft.items[0].motionKey'),'俯卧撑');
+ for(const state of ['', 'completeSet(0);saveSetFeedback()', 'toggleWorkoutPause()']){
+  if(state)a.run(state);assert.match(a.element('workout-content').innerHTML,/data-action="battle-demo"/);
+  a.run('battleDemo()');assert.match(a.element('workout-content').innerHTML,/俯卧撑循环动作示意/);a.run('workoutDialog()');
+ }
+});
 
 test('swimming is visible on today and searchable inside sessions without changing totals',()=>{
  const a=app();a.run("startSession();saveSport({sport:'swim-slow',minutes:'30',weight:'70',distance:'1000',date:localDate()});finishReview();finishWorkout()");
- assert.match(a.run('today()'),/游泳 · 自由泳轻松游/);assert.match(a.run('today()'),/1000 米/);
+ a.run('viewHistory(localDate())');assert.match(a.run('historyRows(records)'),/游泳 · 自由泳轻松游/);assert.match(a.run('historyRows(records)'),/1000 米/);
  assert.match(a.run('historyRows(records)'),/游泳/);assert.doesNotMatch(a.run('historyRows(records)'),/0 组|0 kg/);
  a.run("journalQuery='游泳';journalFilter='swim'");assert.equal(a.run('filteredHistory().length'),1);assert.equal(a.run('summary(records).count'),1);assert.equal(a.run('summary(records).minutes'),1);assert.equal(a.run('weeklyPlanProgress()'),0);
- const b=app({'nextstep.records':JSON.parse(a.storage.get('nextstep.records'))});assert.match(b.run('today()'),/1000 米/);
+ const b=app({'nextstep.records':JSON.parse(a.storage.get('nextstep.records'))});assert.match(b.run('historyRows(records)'),/1000 米/);
 });
 test('editing swim type follows default title but preserves a personal title and supports distance clearing',()=>{
  const a=app();a.run("saveSport({sport:'swim-slow',minutes:'30',weight:'70',distance:'1000',date:localDate()})");
@@ -308,7 +315,7 @@ test('pure movement omits group progress and bodyweight metrics avoid zero load 
 
 test('home dashboard uses saved whole-session minutes and available movement estimates only',()=>{
  const a=app();a.run("records=[{id:1,date:localDate(),mode:'free',name:'混合',minutes:40,sets:2,volume:100,items:[{name:'深蹲',sets:[{done:true}]}],activities:[{name:'游泳',minutes:30,calories:200},{name:'旧运动',minutes:20}]},{id:2,date:'2000-01-01',mode:'sport',minutes:90,sets:0,volume:0,calories:999}]");
- assert.equal(a.run('homeData().total.minutes'),40);assert.equal(a.run('homeData().total.count'),1);assert.equal(a.run('homeData().calories'),200);assert.equal(a.run('homeData().partialCalories'),true);assert.equal(a.run('homeData().goal'),null);assert.match(a.run('today()'),/已保存 1 次 · 整次用时 40 分钟/);assert.match(a.run('today()'),/data-action="today-prepare"/);a.run('openWeeklyPlanDialog()');assert.doesNotMatch(a.element('app').innerHTML,/准备今日训练/);assert.doesNotMatch(a.run('today()'),/home-workout|data-action="start-session"|data-action="sport-setup"/);
+ assert.equal(a.run('homeData().total.minutes'),40);assert.equal(a.run('homeData().total.count'),1);assert.equal(a.run('homeData().calories'),200);assert.equal(a.run('homeData().partialCalories'),true);assert.equal(a.run('homeData().goal'),null);assert.match(a.run('today()'),/已保存 1 次 · 整次用时 40 分钟/);assert.match(a.run('today()'),/data-action="camp-interact"/);a.run('openWeeklyPlanDialog()');assert.doesNotMatch(a.element('app').innerHTML,/准备今日训练/);assert.doesNotMatch(a.run('today()'),/home-workout|data-action="start-session"|data-action="sport-setup"/);
 });
 
 test('dashboard missing steps and estimates remain unknown while real zero steps survive denial',()=>{
@@ -345,7 +352,7 @@ test('trend selectors preserve journal range, data and focus and reject unsuppor
 });
 
 test('empty composition and old unknown projects have safe neutral charts',()=>{
- const a=app();assert.equal(a.run('homeData().components.length'),0);assert.match(a.run('homeCompositionCard(homeData())'),/暂无记录/);assert.doesNotMatch(a.run('homeCompositionCard(homeData())'),/NaN|Infinity|conic-gradient/);a.run("records=[{date:localDate(),mode:'sport',activityCode:'unknown',name:'<旧记录>',minutes:20,sets:0,volume:0}]");assert.equal(a.run("homeData().components[0].key"),'sport');assert.equal(a.run('homeData().components[0].count'),1);assert.match(a.run('today()'),/&lt;旧记录&gt;/);assert.doesNotMatch(a.run('today()'),/<旧记录>/);
+ const a=app();assert.equal(a.run('homeData().components.length'),0);assert.match(a.run('homeCompositionCard(homeData())'),/暂无记录/);assert.doesNotMatch(a.run('homeCompositionCard(homeData())'),/NaN|Infinity|conic-gradient/);a.run("records=[{date:localDate(),mode:'sport',activityCode:'unknown',name:'<旧记录>',minutes:20,sets:0,volume:0}]");assert.equal(a.run("homeData().components[0].key"),'sport');assert.equal(a.run('homeData().components[0].count'),1);assert.match(a.run('historyRows(records)'),/&lt;旧记录&gt;/);assert.doesNotMatch(a.run('historyRows(records)'),/<旧记录>/);
 });
 test('template changes are isolated until saved, persist per day and seed actual training',()=>{
  const a=app();a.run("saveProfile({...profileDefaults,name:'测试',height:'175',weight:'70',goal:'增肌',frequency:'每周 7 次',lifestyle:'久坐为主',experience:'有训练基础',duration:'45',equipment:'哑铃'});planDay=0;openPlanEditor()");
@@ -372,7 +379,7 @@ test('template removal and cancellation preserve originals and rest days can gai
 
 test('saved strength without estimates can be supplemented and survives reload',()=>{
  const a=app();a.run("records=[{id:1,date:localDate(),name:'旧力量训练',mode:'free',minutes:20,seconds:1200,sets:1,volume:100,items:[{name:'哑铃划船',type:'weighted',sets:[{done:true,weight:10,reps:10}]}]}]");
- assert.equal(a.run('homeData().calories'),null);assert.match(a.run('today()'),/data-record="1"/);assert.match(a.run('homeCalorieCard(homeData())'),/待补填用时与体重/);
+ assert.equal(a.run('homeData().calories'),null);assert.match(a.run('historyRows(records)'),/data-record="1"/);assert.match(a.run('homeCalorieCard(homeData())'),/待补填用时与体重/);
  a.run("recordEditDialog('1')");assert.match(a.element('workout-content').innerHTML,/name="strength-minutes-0"/);assert.match(a.element('workout-content').innerHTML,/name="strength-weight-0"/);assert.doesNotMatch(a.element('workout-content').innerHTML,/name="strength-(?:minutes|weight)-0"[^>]*required/);
  const values={name:'旧力量训练',date:a.run('localDate()'),minutes:'20','weight-0-0':'10','reps-0-0':'10','strength-minutes-0':'5','strength-weight-0':'70'};a.context.values=values;
  assert.equal(a.run("updateRecord('1',values)"),true);assert.equal(a.run('homeData().calories'),20);assert.equal(a.run('homeData().partialCalories'),false);assert.equal(a.run('records[0].seconds'),1200);assert.equal(a.run('records[0].volume'),100);assert.equal(a.run('records[0].items[0].calorieEstimate.activityCode'),'02054');
@@ -405,7 +412,7 @@ test('home training card escapes saved draft titles and keeps launch preparation
 
 test('weekly strip shows seven real days with rest and missing plan states without creating data',()=>{
  const a=app(),before=[...a.storage];let html=a.run('homeWeekStrip()');assert.equal((html.match(/data-plan-popup-day=/g)||[]).length,7);assert.match(html,/未设/);assert.match(html,/aria-current="date"/);assert.deepEqual([...a.storage],before);
- a.run("saveProfile({...profileDefaults,name:'测试',height:'175',weight:'70',goal:'增肌',frequency:'每周 2 次',lifestyle:'久坐为主',experience:'刚开始',duration:'30',equipment:'哑铃'})");html=a.run('homeWeekStrip()');assert.match(html,/休息/);assert.match(html,/全身/);assert.match(a.run('today()'),/data-home-view="today"/);assert.doesNotMatch(a.run('today()'),/home-plan-date|<details/);
+ a.run("saveProfile({...profileDefaults,name:'测试',height:'175',weight:'70',goal:'增肌',frequency:'每周 2 次',lifestyle:'久坐为主',experience:'刚开始',duration:'30',equipment:'哑铃'})");html=a.run('homeWeekStrip()');assert.match(html,/休息/);assert.match(html,/全身/);assert.match(a.run('today()'),/data-action="game-menu"/);assert.doesNotMatch(a.run('today()'),/home-plan-date|<details/);
 });
 test('weekly plan day selection stays in its panel and never starts or changes a workout',()=>{
  const a=app();a.run("saveProfile({...profileDefaults,name:'测试',height:'175',weight:'70',goal:'增肌',frequency:'每周 7 次',lifestyle:'久坐为主',experience:'刚开始',duration:'30',equipment:'哑铃'});openWeeklyPlanDialog(5)");assert.equal(a.run('planDay'),5);assert.equal(a.run('draft'),null);
@@ -425,7 +432,7 @@ test('weekly template save and cancel return to the same day while retaining rec
 });
 
 test('home launch stays visible and plan preparation returns to its preview day',()=>{
- const a=app(),before=[...a.storage];assert.match(a.run('today()'),/data-action="today-prepare"/);a.run('openWeeklyPlanDialog(5)');assert.doesNotMatch(a.element('app').innerHTML,/data-action="home-launch"|准备今日训练/);assert.equal(a.element('workout-dialog').open,false);
+ const a=app(),before=[...a.storage];assert.match(a.run('today()'),/data-action="camp-interact"/);a.run('openWeeklyPlanDialog(5)');assert.doesNotMatch(a.element('app').innerHTML,/data-action="home-launch"|准备今日训练/);assert.equal(a.element('workout-dialog').open,false);
  a.run("changeHomeView('today');prepareTodayTraining()");assert.equal(a.run('draft'),null);assert.equal(a.run('planDay'),5);assert.deepEqual([...a.storage],before);
 });
 
@@ -487,4 +494,210 @@ test('save retry cannot start an empty selection and repeating rest preserves ot
 test('invalid parameter form blocks a direct save and corrected values remain retryable',()=>{
  const a=app();a.run("openTrainingShop('day',4);toggleTrainingProduct('哑铃划船')");let valid=false;a.element('training-cart-form').reportValidity=()=>valid;const listener=a.listeners.get('click').find(fn=>fn.toString().includes('d.shopSave')),event={target:{closest(){return {dataset:{shopSave:'save'}}}}};
  listener(event);assert.equal(a.run('profile.scheduledWorkouts'),undefined);assert.equal(a.run('trainingCart.days[4].items[0].name'),'哑铃划船');valid=true;listener(event);assert.equal(a.run('profile.scheduledWorkouts[weekDate(4)].items[0].name'),'哑铃划船');assert.equal(a.run('draft'),null);
+});
+test('打卡按本地日期去重，草稿不计入，历史补记不点亮今日',()=>{
+ const a=app();
+ a.run("saveSport({sport:'walk',minutes:'15',weight:'70',date:'2000-01-01'})");
+ assert.doesNotMatch(a.run('today()'),/logged current/);
+ assert.doesNotMatch(a.run('today()'),/quick-project/);
+ a.run("for(let i=0;i<2;i++)saveSport({sport:'jog',minutes:'20',weight:'70',date:localDate()});startSession()");
+ assert.match(a.run('today()'),/本周打卡 1 天/);
+ assert.match(a.run('today()'),/logged current/);
+ assert.match(a.run('today()'),/40 分钟 · 0 组/);
+ assert.doesNotMatch(a.run('today()'),/quick-project/);
+});
+test('伙伴只统计已保存的整次训练，失败和重复结束不发奖励',()=>{
+ const a=app();
+ a.run("startFreeWorkout({exercise:'俯卧撑',sets:'2',reps:'10'});completeSet(0,{reps:10});saveSetFeedback();endRest();completeSet(1,{reps:8});saveSetFeedback()");
+ assert.equal(a.run('buddyState().xp'),0);
+ a.run("const writeBackup=localStorage.setItem;localStorage.setItem=()=>{throw Error()};finishWorkout()");
+ assert.equal(a.run('buddyState().xp'),0);
+ a.run("localStorage.setItem=writeBackup;finishWorkout();finishWorkout()");
+ assert.equal(a.run('buddyState().xp'),25);
+ assert.equal(a.run('buddyState().gear.id'),'runner');
+ assert.match(a.element('workout-content').innerHTML,/疾风发带/);
+});
+test('伙伴历史升级、穿戴持久化、装备锁定和删除重算',()=>{
+ const a=app();
+ a.run("for(let i=0;i<4;i++)saveSport({sport:'walk',minutes:'20',weight:'70',date:'2000-01-01'})");
+ assert.equal(a.run('buddyState().level'),2);
+ assert.equal(a.run('buddyState().gear.id'),'beats');
+ assert.equal(a.run("equipBuddy('royal')"),false);
+ assert.equal(a.run("equipBuddy('runner')"),true);
+ const b=app(Object.fromEntries([...a.storage].map(([k,v])=>[k,JSON.parse(v)])));
+ assert.equal(b.run('buddyState().gear.id'),'runner');
+ b.run("localStorage.setItem=()=>{throw Error()}");
+ assert.equal(b.run("equipBuddy('scout')"),false);
+ assert.equal(b.run('buddyState().gear.id'),'runner');
+ a.run("equipBuddy('auto');deleteRecord(records[0].id)");
+ assert.equal(a.run('buddyState().level'),1);
+ assert.notEqual(a.run('buddyState().gear.id'),'beats');
+});
+test('camp paths avoid buildings and water and reach every entrance',()=>{
+ const a=app();
+ assert.equal(a.run('campWalkable(4,4)'),false);
+ assert.equal(a.run('campWalkable(15,4)'),false);
+ assert.equal(a.run('campPath({x:9,y:8},{x:15,y:4})'),null);
+ assert.equal(a.run('campPath({x:9,y:8},{x:NaN,y:4})'),null);
+ for(const destination of Array.from(a.run('terrainLayouts.grove.places.map(p=>({x:p.x,y:p.y}))'))){
+  a.context.destination=destination;
+  const route=Array.from(a.run('campPath({x:9,y:8},destination)'));
+  assert.ok(route.length>0);
+  let last={x:9,y:8};
+  for(const step of route){assert.equal(Math.abs(step.x-last.x)+Math.abs(step.y-last.y),1);a.context.probe=step;assert.equal(a.run('campWalkable(probe.x,probe.y)'),true);last=step}
+  assert.equal(last.x,destination.x);assert.equal(last.y,destination.y);
+ }
+});
+test('nearby camp interactions open the intended building without starting a workout',()=>{
+ const a=app();
+ a.run("campPosition={x:4,y:11};campInteract()");assert.match(a.element('workout-content').innerHTML,/我的装备/);
+ a.run("campPosition={x:16,y:11};campInteract()");assert.equal(a.run('currentPage'),'nutrition');
+ a.run("campPosition={x:9,y:2};campInteract()");assert.match(a.element('workout-content').innerHTML,/本周行程/);
+ assert.equal(a.run('draft'),null);assert.equal(a.run('records.length'),0);
+});
+test('adventure unlocks by real distinct dates, counting legacy backfills once and ignoring future dates',()=>{
+ const a=app();assert.equal(a.run('adventureState().unlocked.length'),1);
+ a.run("records=[{id:1,date:'2000-01-01'},{id:2,date:'2000-01-01'},{id:3,date:'2999-01-01'},{id:4,date:'2000-02-30'}]");
+ assert.equal(a.run('adventureState().days'),1);
+ assert.equal(a.run('adventureState().unlocked.length'),2);
+ a.run("records.push({id:5,date:'2000-01-02'},{id:6,date:'2000-01-03'})");
+ assert.equal(a.run('adventureState().unlocked.length'),3);
+ assert.equal(a.run('adventureState().region.id'),'hill');
+ a.run("records=records.filter(r=>r.id!==6)");
+ assert.equal(a.run('adventureState().region.id'),'brook');
+});
+test('region selection is persisted only after a successful save and locked regions stay unavailable',()=>{
+ const a=app();
+ assert.equal(a.run("selectAdventure('summit')"),false);
+ a.run("records=[{id:1,date:'2000-01-01'}]");
+ assert.equal(a.run("selectAdventure('grove')"),true);
+ a.run("const regionWrite=localStorage.setItem;localStorage.setItem=()=>{throw Error()}");
+ assert.equal(a.run("selectAdventure('brook')"),false);assert.equal(a.run('profile.adventureRegion'),'grove');
+ a.run("localStorage.setItem=regionWrite;saveLocal('nextstep.records',records);selectAdventure('brook')");
+ const b=app(Object.fromEntries([...a.storage].map(([k,v])=>[k,JSON.parse(v)])));
+ assert.equal(b.run('adventureState().region.id'),'brook');
+ b.run("records=[]");assert.equal(b.run('adventureState().region.id'),'grove');
+});
+test('battle progress follows committed groups, survives reload and ignores duplicate completion',()=>{
+ const a=app();a.run("startFreeWorkout({exercise:'俯卧撑',type:'bodyweight',sets:'2',reps:'10'})");
+ assert.equal(a.run('battleState().remaining'),2);
+ a.run("const battleWrite=localStorage.setItem;localStorage.setItem=()=>{throw Error()};completeSet(0,{reps:10})");
+ assert.equal(a.run('battleState().done'),0);assert.doesNotMatch(a.element('workout-content').innerHTML,/battle-hit/);
+ a.run("localStorage.setItem=battleWrite;completeSet(0,{reps:10});completeSet(0,{reps:10})");
+ assert.equal(a.run('battleState().done'),1);assert.equal(a.run('battleState().remaining'),1);assert.equal(a.run('buddyState().xp'),0);
+ assert.match(a.element('workout-content').innerHTML,/battle-hit/);
+ const b=app(Object.fromEntries([...a.storage].map(([k,v])=>[k,JSON.parse(v)])));
+ assert.equal(b.run('battleState().done'),1);assert.ok(b.run('restEnd')>Date.now());
+ b.run('saveSetFeedback();endRest();completeSet(1,{reps:9});saveSetFeedback()');
+ assert.equal(b.run('battleState().remaining'),0);assert.equal(b.run('buddyState().xp'),0);
+ b.run("const finalWrite=localStorage.setItem;localStorage.setItem=()=>{throw Error()};finishWorkout()");
+ assert.equal(b.run('buddyState().xp'),0);assert.ok(b.run('draft'));
+ b.run("localStorage.setItem=finalWrite;finishWorkout();finishWorkout()");
+ assert.equal(b.run('buddyState().xp'),25);assert.equal(b.run('adventureState().days'),1);
+ assert.match(b.element('workout-content').innerHTML,/新区域开放 · 溪光小径/);
+});
+test('opening adventure and inspecting future day plans leaves the current draft untouched',()=>{
+ const a=app();a.run("startFreeWorkout({exercise:'平板支撑',type:'bodyweight',sets:'2',reps:'20'})");
+ const snapshot=a.run('JSON.stringify(draft)');
+ a.run('adventureDialog();openWeeklyPlanDialog(6)');
+ assert.equal(a.run('JSON.stringify(draft)'),snapshot);
+ assert.equal(a.run('records.length'),0);
+});
+test('adventure itinerary uses actual dated plans, rest days and escaped exercise titles',()=>{
+ const a=app();
+ a.run("profile.trainingPlan={days:Array.from({length:7},()=>({name:'休息与恢复',items:[]}))};profile.scheduledWorkouts={[weekDate(2)]:{name:'<今日安排>',items:[{name:'俯卧撑',sets:2,reps:10,type:'bodyweight'}]}};adventureDialog()");
+ const html=a.element('workout-content').innerHTML;
+ assert.match(html,/&lt;今日安排&gt;/);assert.doesNotMatch(html,/<今日安排>/);
+ assert.match(html,/1 个动作/);assert.match(html,/休息日/);
+ assert.equal((html.match(/data-action="adventure-day"/g)||[]).length,7);
+ assert.match(html,/data-adventure-day="2"/);
+ assert.equal(a.run('records.length'),0);assert.equal(a.run('draft'),null);
+});
+test('territory grows from the training hall only on distinct saved local dates and follows edits and deletion',()=>{
+ const a=app();
+ a.run("records=[{id:1,date:'2000-01-01'},{id:2,date:'2000-01-02',regionId:'grove'},{id:3,date:'2000-01-02',regionId:'grove'},{id:4,date:'2000-01-02',regionId:'brook'}]");
+ assert.equal(a.run("territoryState('grove').claimed"),5);
+ assert.equal(a.run("territoryState('brook').claimed"),5);
+ assert.equal(a.run("territoryState('hill').claimed"),0);
+ a.run("records[2].date='2000-01-03'");
+ assert.equal(a.run("territoryState('grove').claimed"),10);
+ assert.ok(a.run("territoryState('grove').tiles.every(p=>campWalkable(p.x,p.y,terrainLayouts.grove))"));
+ assert.equal(a.run("territoryState('grove').tiles[0].x"),4);
+ assert.match(a.run("campMap('grove')"),/class="territory"/);
+ a.run("deleteRecord(2)");
+ assert.equal(a.run("territoryState('grove').claimed"),5);
+ assert.equal(a.run("territoryState('brook').claimed"),5);
+});
+test('a local opponent and location survive reload, failed saves and subsequent travel',()=>{
+ const a=app();
+ a.run("startFreeWorkout({exercise:'俯卧撑',sets:1,reps:10,type:'bodyweight'})");
+ assert.match(a.element('workout-content').innerHTML,/苔芽团/);
+ a.run("completeSet(0);saveSetFeedback()");
+ assert.equal(a.run("territoryState('grove').claimed"),0);
+ const b=app(Object.fromEntries([...a.storage].map(([k,v])=>[k,JSON.parse(v)])));
+ b.run("resumeDraft();const saveBackup=localStorage.setItem;localStorage.setItem=()=>{throw Error()};finishWorkout()");
+ assert.equal(b.run("territoryState('grove').claimed"),0);
+ b.run("localStorage.setItem=saveBackup;finishWorkout()");
+ assert.equal(b.run("territoryState('grove').claimed"),5);
+ assert.match(b.element('workout-content').innerHTML,/森语营地 · 占领范围扩大 5 格/);
+ b.run("selectAdventure('brook');startSession()");
+ assert.match(b.element('workout-content').innerHTML,/泡泡鳍/);
+ assert.equal(b.run("selectAdventure('grove')"),false);
+ b.run("saveSport({sport:'walk',minutes:15,weight:70,date:localDate()});finishWorkout()");
+ assert.equal(b.run("territoryState('brook').claimed"),5);
+ assert.equal(b.run("territoryState('grove').claimed"),5);
+ b.run("selectAdventure('grove');startSession()");
+ assert.match(b.element('workout-content').innerHTML,/栗壳兽/);
+});
+test('territory stops at the reachable map boundary and every region has two different opponents',()=>{
+ const a=app();
+ a.run("records=Array.from({length:90},(_,i)=>({id:i,regionId:'grove',date:localDate(new Date(2000,0,i+1))}))");
+ assert.equal(a.run("territoryState('grove').percent"),100);
+ assert.equal(a.run("territoryState('grove').claimed"),a.run("territoryState('grove').total"));
+ assert.equal(a.run("new Set(adventureRegions.flatMap(r=>[0,1].map(i=>localEncounter(r.id,i).name))).size"),12);
+});
+test('all six terrain layouts have accessible entrances and distinct connected territories',()=>{
+ const a=app();
+ const maps=Array.from(a.run("Object.keys(terrainLayouts)"));
+ assert.equal(maps.length,6);
+ const patterns=new Set();
+ for(const id of maps){
+  a.context.regionId=id;
+  const layout=a.run('terrainLayouts[regionId]');
+  patterns.add(JSON.stringify(layout.tiles));
+  assert.ok(layout.tiles.length>0);
+  for(const place of layout.places){
+   a.context.destination=place;
+   assert.ok(a.run("campPath({x:9,y:8},destination,terrainLayouts[regionId])"),id+' '+place.name);
+  }
+  for(const rect of [...layout.water,...layout.barriers]){
+   a.context.blocked=rect;
+   assert.equal(a.run('campWalkable(blocked[0],blocked[1],terrainLayouts[regionId])'),false);
+  }
+  assert.ok(a.run('terrainLayouts[regionId].tiles.every(t=>campWalkable(t.x,t.y,terrainLayouts[regionId]))'));
+ }
+ assert.equal(patterns.size,6);
+});
+test('location gear unlocks only at the exact territory threshold, persists across travel and relocks after deletion',()=>{
+ const a=app();
+ for(const id of Array.from(a.run('Object.keys(terrainLayouts)'))){
+  a.context.regionId=id;
+  for(const threshold of [25,50,100]){
+   const needed=Math.ceil(a.run('terrainLayouts[regionId].tiles.length')*threshold/500);
+   a.context.needed=needed;
+   a.run("records=Array.from({length:needed-1},(_,i)=>({id:i,regionId,date:localDate(new Date(2000,0,i+1))}))");
+   const gear=id+'-'+threshold;
+   a.context.gear=gear;
+   assert.equal(a.run('equipBuddy(gear)'),false);
+   a.run("records.unshift({id:100,regionId,date:localDate(new Date(2000,0,needed))})");
+   assert.match(a.run('territoryReward(records[0])'),/试穿装备/);
+   assert.equal(a.run('equipBuddy(gear)'),true);
+   assert.equal(a.run('buddyState().gear.id'),gear);
+   a.run("saveLocal('nextstep.records',records)");
+   const b=app(Object.fromEntries([...a.storage].map(([k,v])=>[k,JSON.parse(v)])));
+   assert.equal(b.run('buddyState().gear.id'),gear);
+   b.run("selectAdventure('grove');deleteRecord(100)");
+   assert.notEqual(b.run('buddyState().gear.id'),gear);
+  }
+ }
 });
