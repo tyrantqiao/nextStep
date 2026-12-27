@@ -1,4 +1,8 @@
-# NextStep 安卓版 0.9.0
+# NextStep 安卓版 0.9.1
+
+## 0.9.1 街机图标
+
+Android 8.0 及以上，versionCode 40。安装包为 dist/NextStep-0.9.1.apk，使用原签名和自适应启动器图标。见[发布说明](../docs/releases/0.9.1.md)和[GitHub Release](https://github.com/tyrantqiao/nextStep/releases/tag/v0.9.1)。
 
 ## 0.9.0 六地冒险与专属装备
 

@@ -2,7 +2,8 @@ param(
     [string]$JdkPath = 'C:/Users/tyran/.jdks/openjdk-26.0.2.1',
     [string]$BuildToolsPath = "$PSScriptRoot/tools/build-tools/android-15",
     [string]$PlatformPath = "$PSScriptRoot/tools/platform/android-35",
-    [string]$UpdateBaseUrl = ''
+    [string]$UpdateBaseUrl = '',
+    [switch]$IconPreview
 )
 $ErrorActionPreference = 'Stop'
 $buildPath = Join-Path $PSScriptRoot ('build/' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
@@ -63,14 +64,15 @@ $keyPath = Join-Path $signingPath 'nextstep-demo.keystore'
 if (-not (Test-Path -LiteralPath $keyPath)) {
     Invoke-Checked $keytool @('-genkeypair', '-keystore', $keyPath, '-storepass', 'android', '-keypass', 'android', '-alias', 'nextstep-demo', '-keyalg', 'RSA', '-keysize', '2048', '-validity', '10000', '-dname', 'CN=NextStep Demo, O=Personal Development, C=CN', '-storetype', 'JKS')
 }
-$apk = Join-Path $outputPath 'NextStep-0.9.0.apk'
+$ApkName = if ($IconPreview) { 'NextStep-0.9.1-arcade-icon-test.apk' } else { 'NextStep-0.9.1.apk' }
+$apk = Join-Path $outputPath $ApkName
 Invoke-Checked $java @('-jar', $signerJar, 'sign', '--ks', $keyPath, '--ks-key-alias', 'nextstep-demo', '--ks-pass', 'pass:android', '--key-pass', 'pass:android', '--out', $apk, "$buildPath/aligned.apk")
 Invoke-Checked $java @('-jar', $signerJar, 'verify', '--verbose', '--print-certs', $apk)
 Invoke-Checked $align @('-c', '4', $apk)
 Invoke-Checked 'node' @("$PSScriptRoot/verify-apk.cjs", $apk)
 Invoke-Checked $aapt @('dump', 'badging', $apk)
 $hash = (Get-FileHash -LiteralPath $apk -Algorithm SHA256).Hash.ToLowerInvariant()
-Set-Content -LiteralPath "$apk.sha256" -Value "$hash  NextStep-0.9.0.apk" -Encoding utf8
+Set-Content -LiteralPath "$apk.sha256" -Value "$hash  $ApkName" -Encoding utf8
 Write-Output "APK: $apk"
 Write-Output "SHA256: $hash"
-if ($UpdateBaseUrl) { Invoke-Checked 'node' @("$PSScriptRoot/update-manifest.cjs", '--base-url', $UpdateBaseUrl) }
+if ($UpdateBaseUrl -and -not $IconPreview) { Invoke-Checked 'node' @("$PSScriptRoot/update-manifest.cjs", '--base-url', $UpdateBaseUrl) }

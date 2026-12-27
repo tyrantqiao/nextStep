@@ -1,5 +1,9 @@
 # NextStep 本地活动与训练记录
 
+## 0.9.1 街机图标
+
+网页标签和侧栏采用街机吃豆角色图标，资源位于 dist/icon.svg。见[发布说明](../docs/releases/0.9.1.md)和[GitHub Release](https://github.com/tyrantqiao/nextStep/releases/tag/v0.9.1)。
+
 ## 0.9.0 六地冒险与专属装备
 
 六个独立训练地点、回合挑战、占领扩张和 18 件地点装备。见[发布说明](../docs/releases/0.9.0.md)和[GitHub Release](https://github.com/tyrantqiao/nextStep/releases/tag/v0.9.0)。

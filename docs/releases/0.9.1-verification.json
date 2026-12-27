@@ -1,0 +1,20 @@
+{
+  "verified": true,
+  "versionName": "0.9.1",
+  "versionCode": 40,
+  "sha256": "d83ffca769e4b55e899a816c3f6fc778dcbc7b278f47d3e6f6e33ccccd121d90",
+  "bytes": 8533402,
+  "assets": [
+    "index.html",
+    "icon.svg",
+    "app.js",
+    "styles.css",
+    "home.css",
+    "nutrition.css",
+    "foods.js",
+    "nutrition.js",
+    "images/food-samples.png",
+    "images/food-samples-more.png",
+    "images/food-samples-dishes.png"
+  ]
+}
