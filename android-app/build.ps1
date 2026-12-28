@@ -64,7 +64,7 @@ $keyPath = Join-Path $signingPath 'nextstep-demo.keystore'
 if (-not (Test-Path -LiteralPath $keyPath)) {
     Invoke-Checked $keytool @('-genkeypair', '-keystore', $keyPath, '-storepass', 'android', '-keypass', 'android', '-alias', 'nextstep-demo', '-keyalg', 'RSA', '-keysize', '2048', '-validity', '10000', '-dname', 'CN=NextStep Demo, O=Personal Development, C=CN', '-storetype', 'JKS')
 }
-$ApkName = if ($IconPreview) { 'NextStep-0.9.1-arcade-icon-test.apk' } else { 'NextStep-0.9.1.apk' }
+$ApkName = if ($IconPreview) { 'NextStep-0.9.2-arcade-icon-test.apk' } else { 'NextStep-0.9.2.apk' }
 $apk = Join-Path $outputPath $ApkName
 Invoke-Checked $java @('-jar', $signerJar, 'sign', '--ks', $keyPath, '--ks-key-alias', 'nextstep-demo', '--ks-pass', 'pass:android', '--key-pass', 'pass:android', '--out', $apk, "$buildPath/aligned.apk")
 Invoke-Checked $java @('-jar', $signerJar, 'verify', '--verbose', '--print-certs', $apk)

@@ -795,3 +795,16 @@ body .battle-topline .battle-demo{font-size:10px;padding:4px 6px;min-height:32px
 .battle-target svg{filter:drop-shadow(0 2px 0 #44524344)}
 .camp-dialogue small{font-size:12px;color:#48684b}
 .camp-hud>span{font-weight:700;font-size:13px}
+
+/* Keep action labels centered without changing card and calendar layouts. */
+body :is(.primary-button,.secondary-button,.text-button,.close-button,.rest-add-button,.training-add,.exercise-select){display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center;vertical-align:middle}
+body :is(.primary-button,.secondary-button,.text-button,.close-button) svg{flex-shrink:0}
+body .close-button{line-height:1}
+body .camp-command button{align-items:center;text-align:center}
+body .workout-player .player-add{display:flex;width:100%;margin:12px 0 0;min-height:48px}
+body .workout-player .player-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px}
+body .workout-player .player-controls>button{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;width:100%;height:auto;min-width:0;min-height:52px;margin:0;padding:12px 10px;border-radius:3px;line-height:1.5;text-align:center}
+body .workout-player .player-toggle>span{display:flex;align-items:center;justify-content:center;width:20px;font-size:20px;line-height:1}
+body .workout-player .player-toggle small{font-size:inherit;line-height:inherit}
+body .workout-player .player-leave-note{line-height:1.6}
+body .workout-player .player-controls>button{font-size:14px;font-weight:600}

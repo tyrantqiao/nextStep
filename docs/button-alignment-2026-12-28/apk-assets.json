@@ -1,0 +1,17 @@
+{
+  "verified": true,
+  "assets": [
+    "index.html",
+    "app.js",
+    "styles.css",
+    "home.css",
+    "nutrition.css",
+    "foods.js",
+    "nutrition.js",
+    "images/food-samples.png",
+    "images/food-samples-more.png",
+    "images/food-samples-dishes.png"
+  ],
+  "sha256": "fb995708b07d659df694c5f1216743043f7c798cb3b6e98898aaf2a2216d9537",
+  "bytes": 8533402
+}
